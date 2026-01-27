@@ -1,0 +1,83 @@
+<?php
+/* Smarty version 4.5.6, created on 2026-01-23 12:19:55
+  from '/var/www/html/templates/pages/home.tpl' */
+
+/* @var Smarty_Internal_Template $_smarty_tpl */
+if ($_smarty_tpl->_decodeProperties($_smarty_tpl, array (
+  'version' => '4.5.6',
+  'unifunc' => 'content_6973676b663e04_74981231',
+  'has_nocache_code' => false,
+  'file_dependency' => 
+  array (
+    '2adbfb92cddedc8d4566c0d4cacab1fa682c74e6' => 
+    array (
+      0 => '/var/www/html/templates/pages/home.tpl',
+      1 => 1769170739,
+      2 => 'file',
+    ),
+  ),
+  'includes' => 
+  array (
+  ),
+),false)) {
+function content_6973676b663e04_74981231 (Smarty_Internal_Template $_smarty_tpl) {
+$_smarty_tpl->_loadInheritance();
+$_smarty_tpl->inheritance->init($_smarty_tpl, true);
+?>
+
+
+<?php 
+$_smarty_tpl->inheritance->instanceBlock($_smarty_tpl, 'Block_11663383616973676b5fd5b3_54458400', "body");
+$_smarty_tpl->inheritance->endChild($_smarty_tpl, "layouts/header.tpl");
+}
+/* {block "body"} */
+class Block_11663383616973676b5fd5b3_54458400 extends Smarty_Internal_Block
+{
+public $subBlocks = array (
+  'body' => 
+  array (
+    0 => 'Block_11663383616973676b5fd5b3_54458400',
+  ),
+);
+public function callBlock(Smarty_Internal_Template $_smarty_tpl) {
+?>
+
+    <h1>Blog</h1>
+    <?php
+$_from = $_smarty_tpl->smarty->ext->_foreach->init($_smarty_tpl, $_smarty_tpl->tpl_vars['categories']->value, 'category');
+$_smarty_tpl->tpl_vars['category']->do_else = true;
+if ($_from !== null) foreach ($_from as $_smarty_tpl->tpl_vars['category']->value) {
+$_smarty_tpl->tpl_vars['category']->do_else = false;
+?>
+        <h2><?php echo $_smarty_tpl->tpl_vars['category']->value['name'];?>
+</h2>
+        <p><?php echo $_smarty_tpl->tpl_vars['category']->value['description'];?>
+</p>
+        <ul>
+            <?php
+$_from = $_smarty_tpl->smarty->ext->_foreach->init($_smarty_tpl, $_smarty_tpl->tpl_vars['category']->value['posts'], 'post');
+$_smarty_tpl->tpl_vars['post']->do_else = true;
+if ($_from !== null) foreach ($_from as $_smarty_tpl->tpl_vars['post']->value) {
+$_smarty_tpl->tpl_vars['post']->do_else = false;
+?>
+                <li>
+                    <strong><?php echo $_smarty_tpl->tpl_vars['post']->value['title'];?>
+</strong><br>
+                    <?php echo $_smarty_tpl->tpl_vars['post']->value['short_description'];?>
+
+                </li>
+            <?php
+}
+$_smarty_tpl->smarty->ext->_foreach->restore($_smarty_tpl, 1);?>
+        </ul>
+        <a href="/category/<?php echo $_smarty_tpl->tpl_vars['category']->value['slug'];?>
+">Все статьи</a>
+    <?php
+}
+$_smarty_tpl->smarty->ext->_foreach->restore($_smarty_tpl, 1);?>
+
+<?php
+}
+}
+/* {/block "body"} */
+}

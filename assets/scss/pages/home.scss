@@ -1,0 +1,35 @@
+.main {
+  .category-block {
+    &__top {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    &__top-title {
+      font-weight: 500;
+    }
+
+    &__top-link {
+      font-weight: 400;
+      text-decoration: underline;
+    }
+
+    &__card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    &__card-title {
+      @include adaptiveValue('font-size', 40, 16);
+      font-weight: 500;
+    }
+
+    &__card-link {
+      font-weight: 400;
+      text-decoration: underline;
+    }
+  }
+}
+

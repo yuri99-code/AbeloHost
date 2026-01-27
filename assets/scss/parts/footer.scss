@@ -1,0 +1,10 @@
+.footer {
+  @include adaptiveValue('padding-top', 15, 5);
+  @include adaptiveValue('padding-bottom', 15, 5);
+  background-color: var(--br-primary-color);
+  color: var(--br-white-color);
+
+  &__copy {
+    text-align: center;
+  }
+}

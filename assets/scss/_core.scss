@@ -1,0 +1,86 @@
+:root {
+  --br-primary-color: #3DA0AB;
+  --br-secondary-color: #10535A;
+  --br-white-color: #fff;
+  --br-black-color: #000;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: var(--br-secondary-color);
+
+  &:hover {
+    text-decoration: none;
+  }
+}
+
+ul,
+li {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+}
+
+h1 {
+  @include adaptiveValue('font-size', 60, 30);
+  font-weight: 600;
+}
+
+h2 {
+  @include adaptiveValue('font-size', 60, 30);
+  font-weight: 600;
+}
+
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+}
+
+input,
+button,
+textarea {
+  outline: none;
+  border: none;
+  resize: none;
+}
+
+img {
+  pointer-events: none;
+  vertical-align: middle;
+}
+
+body {
+  position: relative;
+  font-family: "OpenSans", sans-serif;
+  @include adaptiveValue('font-size', $max-font-size, $min-font-size);
+  font-weight: 300;
+  line-height: normal;
+  background-color: var(--br-white-color);
+  color: var(--br-black-color);
+  user-select: none;
+}
+
+.container {
+  @include adaptiveValue('padding-left', 80, 5);
+  @include adaptiveValue('padding-right', 80, 5);
+  max-width: 1760px;
+}

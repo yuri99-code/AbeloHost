@@ -1,0 +1,10 @@
+.header {
+  @include adaptiveValue('margin-bottom', 25, 10);
+  @include adaptiveValue('padding-top', 15, 5);
+  @include adaptiveValue('padding-bottom', 15, 5);
+  background-color: var(--br-primary-color);
+
+  &__logo {
+    color: var(--br-white-color);
+  }
+}

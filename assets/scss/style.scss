@@ -1,0 +1,16 @@
+/* Base style */
+@import "_fonts.scss";
+@import "_vars.scss";
+@import "_mixins.scss";
+@import "_bootstrap-grid.scss";
+@import "_core.scss";
+
+/* Parts style */
+@import "parts/header.scss";
+@import "parts/footer.scss";
+@import "parts/sort-select.scss";
+
+/* Pages style */
+@import "pages/home.scss";
+@import "pages/category.scss";
+@import "pages/post.scss";

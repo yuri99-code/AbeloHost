@@ -1,0 +1,9 @@
+$max-font-size: 36;
+$min-font-size: 14;
+$base-rem-size: 16;
+
+%flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

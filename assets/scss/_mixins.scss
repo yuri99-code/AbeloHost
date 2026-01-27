@@ -1,0 +1,7 @@
+@mixin adaptiveValue($property, $max, $min) {
+  #{$property}: calc(#{$min}px + ($max - $min) * ((100vw - 320px) / (1920 - 320)));
+}
+
+@function rem($px) {
+  @return calc($px / $base-rem-size) * 1rem;
+}

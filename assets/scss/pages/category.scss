@@ -1,0 +1,39 @@
+.category {
+  &-title,
+  &-description {
+    text-align: center;
+  }
+
+  .category-block {
+    &__card-image {
+      @include adaptiveValue('margin-bottom', 10, 5);
+    }
+
+    &__card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    &__card-title {
+      @include adaptiveValue('margin-bottom', 10, 5);
+      @include adaptiveValue('font-size', 40, 16);
+      font-weight: 500;
+    }
+
+    &__card-date {
+      @include adaptiveValue('margin-bottom', 10, 5);
+    }
+
+    &__card-description {
+      @include adaptiveValue('margin-bottom', 10, 5);
+    }
+
+    &__card-link {
+      font-weight: 400;
+      text-decoration: underline;
+    }
+  }
+}
+
