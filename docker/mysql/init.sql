@@ -16,16 +16,18 @@ CREATE TABLE posts
     content           TEXT,
     views             BIGINT UNSIGNED NOT NULL DEFAULT 0,
     created_at        TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at        TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    updated_at        TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX             idx_posts_created_at (created_at),
+    INDEX             idx_posts_views (views),
+    INDEX             idx_posts_id_created (id, created_at)
 );
 
 CREATE TABLE post_category
 (
-    post_id     BIGINT UNSIGNED NOT NULL,
     category_id BIGINT UNSIGNED NOT NULL,
+    post_id     BIGINT UNSIGNED NOT NULL,
     created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    PRIMARY KEY (post_id, category_id),
-    FOREIGN KEY (post_id) REFERENCES posts (id) ON DELETE CASCADE,
-    FOREIGN KEY (category_id) REFERENCES categories (id) ON DELETE CASCADE
+    PRIMARY KEY (category_id, post_id),
+    INDEX       idx_pc_post (post_id)
 );
